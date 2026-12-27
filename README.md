@@ -49,11 +49,14 @@ The `.gitignore` excludes `*.tfvars` to help prevent local or sensitive values f
 
 ## S3 backend and state locking
 
-The backend in `terraform.tf` stores this configuration's state in the S3 bucket
-`devops-open-tofu-state`, under the key `terraform.tfstate` in `ap-south-1`.
-With `use_lockfile = true`, OpenTofu uses an S3 lock file to prevent concurrent
-operations from changing the same state. A DynamoDB table is not required for
-this setup. OpenTofu still supports DynamoDB locking; it is not deprecated.
+The main VPC configuration's backend block in `terraform.tf` stores state in
+the S3 bucket `devops-open-tofu-state`, under the key `terraform.tfstate` in
+`ap-south-1`. The copy in `s3-remote-backend/` has its backend block in
+`backend.tf`; OpenTofu loads it along with the other `.tf` files in that
+configuration directory. Both enable `use_lockfile = true`, which uses an S3
+lock file to prevent concurrent operations from changing the same state. A
+DynamoDB table is not required for this setup. OpenTofu still supports DynamoDB
+locking; it is not deprecated.
 
 The backend-enabled VPC configuration is also available in
 `AWS/VPC/s3-remote-backend/` under the workspace root. It manages the VPC
