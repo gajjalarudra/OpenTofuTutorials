@@ -7,5 +7,5 @@ output "security_group_id" {
 }
 
 output "web_instance_id" {
-  value = aws_instance.web.id
+  value = aws_instance.web_server.id
 }

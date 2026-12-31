@@ -89,13 +89,18 @@ resource "aws_security_group" "web_sg" {
   }
 }
 
-resource "aws_instance" "web" {
-  ami           = data.aws_ami.ubuntu.id
-  instance_type = var.instance_type
-  subnet_id     = aws_subnet.public["az1"].id
-  security_groups = [aws_security_group.web_sg.id]
+resource "aws_instance" "web_server" {
+  ami                    = data.aws_ami.ubuntu.id
+  instance_type          = var.instance_type
+  subnet_id              = aws_subnet.public["az1"].id
+  vpc_security_group_ids = [aws_security_group.web_sg.id]
 
   tags = {
     Name = "DevOps_Web_Instance"
   }
 }
+
+# moved {
+#   from = aws_instance.web
+#   to   = aws_instance.web_server
+# }
